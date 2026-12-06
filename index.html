@@ -1,117 +1,364 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=DM+Serif+Display&family=Alice&display=swap" rel="stylesheet">
-<link rel="icon" type="image/png" href="images/character.png">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Nur Aqilah Shaheerah — Home</title>
-<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<title>Nur Aqilah Shaheerah — Personal portfolio</title>
+<meta name="description" content="Aqilah's personal portfolio: who I am, what I know, and the things I've made along the way.">
+<link rel="icon" type="image/png" href="images/character.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=DM+Serif+Display:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-.name-row{position:relative;display:inline-block}
-.open-sticker{position:absolute;left:100%;bottom:50%;width:clamp(270px,17vw,300px) ;pointer-events:none}
-.open-sticker img{display:block;width:100%;height:auto;filter:drop-shadow(0 3px 0 rgba(0,0,0,.12))}
-
-/* when the drawing loads, the text stays only for screen readers */
-.open-sticker:not(.nofile) span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-
-/* fallback bubble, shown only if images/open-bubble.png is missing */
-.open-sticker.nofile{width:max-content;max-width:clamp(170px,24vw,340px)}
-.open-sticker.nofile span{position:relative;display:block;padding:.35em .9em;font-size:clamp(13px,1.3vw,18px);
-  font-weight:700;line-height:1.2;text-align:center;background:var(--bubble);color:var(--ink);
-  border:3px solid #1a1a1a;border-radius:18px 22px 20px 24px}
-.open-sticker.nofile span::after{content:"";position:absolute;left:14px;bottom:-14px;width:14px;height:14px;
-  background:var(--bubble);border-left:3px solid #1a1a1a;border-bottom:3px solid #1a1a1a;
-  transform:skewX(-35deg) rotate(-20deg)}
-
-@keyframes openBob{to{transform:translateY(-6px)}}
-@media (prefers-reduced-motion:reduce){.open-sticker{animation:none}}
-@media (max-width:700px){
-  .open-sticker{left:auto;right:-14%;bottom:100%;width:clamp(130px,36vw,190px)}
+/* ============ tokens (from the Figma) ============ */
+:root{
+  color-scheme:light;
+  --desk:#d1e3d9;      /* desktop sage */
+  --paper:#fffef6;     /* window + bars */
+  --ink:#232b2b;
+  --lilac:#b9b0e6;     /* title bar + start */
+  --tab:#e4e9dd;       /* active taskbar tab */
+  --salmon:#f9af98;
+  --yellow:#f5da70;
+  --purple:#b0a0e0;
+  --teal:#8ebcb0;
+  --mono:'Space Mono',ui-monospace,Menlo,monospace;
+  --sans:'DM Sans',system-ui,sans-serif;
+  --serif:'DM Serif Display',Georgia,serif;
+  --bar-h:48px;
+  --task-h:72px;
 }
+*,*::before,*::after{box-sizing:border-box}
+body{
+  margin:0;background:var(--desk);color:var(--ink);font-family:var(--sans);
+  display:grid;grid-template-rows:var(--bar-h) 1fr var(--task-h);
+  min-height:100svh;
+}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+/* ============ top bar ============ */
+.topbar{
+  display:flex;align-items:center;gap:28px;padding:0 33px;
+  background:var(--paper);border:1px solid var(--ink);font-size:15px;
+}
+.topbar .logo{display:flex;align-items:center;gap:36px;text-decoration:none}
+.topbar .logo svg{width:16px;height:16px;flex:none}
+.topbar .brand{font-family:var(--mono);font-size:14px;letter-spacing:.04em}
+.topbar .tagline{margin-left:auto;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+
+/* ============ desktop ============ */
+.desktop{
+  display:grid;grid-template-columns:256px minmax(0,1fr);
+  padding:62px 62px 62px 0;align-items:start;min-height:0;
+}
+
+/* folders */
+.folders{display:flex;flex-direction:column;align-items:center;padding:116px 0 0;margin:0;list-style:none}
+.folders li{width:100%;padding-bottom:8px}
+.folder{
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+  padding:10px 8px 14px;text-decoration:none;
+  font-family:var(--mono);font-size:14px;letter-spacing:.02em;text-align:center;
+}
+.folder svg{width:96px;height:auto;display:block;transition:transform .18s cubic-bezier(.3,1.4,.5,1)}
+.folder span{padding:2px 6px}
+.folder:hover svg,.folder:focus-visible svg{transform:translateY(-4px)}
+.folder:hover span,.folder:focus-visible span{background:var(--ink);color:var(--paper)}
+.folder:focus-visible{outline:none}
+.folder:focus-visible span{outline:3px solid var(--ink);outline-offset:3px}
+.folder .fill{fill:var(--c)}
+.folder .stroke{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.folder .sheen{stroke:#fff;stroke-opacity:.55;stroke-width:1.5;stroke-linecap:round;fill:none}
+
+/* window */
+.window{
+  background:var(--paper);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink);
+  display:flex;flex-direction:column;min-height:754px;
+}
+.window[hidden]{display:none}
+.window.max{position:fixed;inset:var(--bar-h) 0 var(--task-h) 0;z-index:20;box-shadow:none;min-height:0;overflow:auto}
+
+.titlebar{
+  display:flex;align-items:center;justify-content:space-between;
+  height:46px;padding:0 10px 0 16px;background:var(--lilac);border-bottom:2px solid var(--ink);
+  font-family:var(--mono);font-size:15px;
+}
+.winctl{display:flex;gap:8px}
+.winctl button{
+  width:26px;height:26px;display:grid;place-items:center;padding:0;
+  background:var(--paper);border:2px solid var(--ink);cursor:pointer;
+}
+.winctl button:hover{background:var(--ink);color:var(--paper)}
+.winctl svg{width:12px;height:12px;stroke:currentColor;stroke-width:2;fill:none}
+
+.menubar{display:flex;padding:0 8px;border-bottom:1px solid var(--ink);font-family:var(--mono);font-size:14px;position:relative;z-index:5}
+.menu{position:relative}
+.menu > button{height:43px;padding:0 17px;background:none;border:0;cursor:pointer;letter-spacing:.02em}
+.menu > button:hover,.menu > button[aria-expanded="true"]{background:var(--ink);color:var(--paper)}
+.dropdown{
+  position:absolute;left:0;top:100%;min-width:230px;margin:0;padding:6px;list-style:none;
+  background:var(--paper);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);
+}
+.dropdown[hidden]{display:none}
+.dropdown a,.dropdown .note{display:block;padding:9px 12px;text-decoration:none;font-size:14px}
+.dropdown a:hover,.dropdown a:focus-visible{background:var(--lilac);outline:none}
+.dropdown .note{font-family:var(--sans);font-size:13px;border-bottom:1px solid var(--ink);margin-bottom:4px;padding-bottom:10px}
+
+.content{flex:1;display:flex;flex-direction:column;padding:42px 56px 40px}
+.meta{
+  display:flex;justify-content:space-between;gap:16px;
+  font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+}
+.hero{margin:36px 0 0}
+.hero h1{
+  margin:0;font-family:var(--serif);font-weight:400;
+  font-size:clamp(2.6rem,7.2vw,6.6rem);line-height:1.04;letter-spacing:-.015em;
+}
+.hero h1 em{display:block}
+.intro{margin:36px 0 0;font-size:clamp(1.05rem,1.55vw,1.375rem);line-height:1.43}
+.pick{display:flex;align-items:center;gap:20px;margin:40px 0 0;font-family:var(--mono);font-size:14px;letter-spacing:.04em}
+.pick svg{width:20px;height:20px;stroke:var(--ink);stroke-width:2;fill:none;flex:none}
+.foot{
+  margin-top:auto;padding-top:48px;display:flex;justify-content:space-between;align-items:center;gap:16px;
+  font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+}
+.swatches{display:flex;gap:8px}
+.swatches i{width:16px;height:16px;border:1px solid var(--ink);display:block}
+
+/* ============ taskbar ============ */
+.taskbar{display:flex;align-items:center;gap:12px;padding:0 24px;background:var(--paper);border:1px solid var(--ink)}
+.start{
+  display:flex;align-items:center;gap:12px;height:48px;padding:0 22px;
+  background:var(--lilac);border:2px solid var(--ink);cursor:pointer;
+  font-family:var(--mono);font-size:15px;text-decoration:none;
+}
+.start svg{width:12px;height:12px}
+.start:hover{background:var(--ink);color:var(--paper)}
+.tab{
+  width:260px;max-width:40vw;height:46px;padding:0 18px;text-align:left;cursor:pointer;
+  background:var(--tab);border:1px solid var(--ink);font-family:var(--mono);font-size:14px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.tab[aria-pressed="false"]{background:var(--paper)}
+.tray{margin-left:auto;display:flex;align-items:center;gap:22px;font-size:14px}
+.tray time{font-family:var(--mono);font-size:14px;letter-spacing:.04em}
+
+/* ============ tablet / mobile ============ */
+@media (max-width:1100px){
+  .desktop{grid-template-columns:1fr;padding:28px 24px 40px;gap:28px}
+  .folders{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;max-width:640px;margin:0 auto;padding-top:0;gap:8px 12px}
+  .folders li{width:auto;padding-bottom:0}
+  .folder svg{width:80px}
+  .window{min-height:0;box-shadow:6px 6px 0 var(--ink)}
+  .pick svg{transform:rotate(90deg)}
+  .content{padding:32px 28px 28px}
+}
+@media (max-width:640px){
+  :root{--task-h:64px}
+  .topbar{padding:0 16px;gap:16px}
+  .topbar .logo{gap:14px}
+  .topbar .tagline{display:none}
+  .desktop{padding:20px 16px 32px}
+  .folders{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .content{padding:24px 20px 22px}
+  .meta{flex-direction:column;gap:4px}
+  .hero{margin-top:28px}
+  .pick{align-items:flex-start;gap:14px}
+  .foot{flex-direction:column-reverse;align-items:flex-start;gap:14px;padding-top:36px}
+  .menu > button{padding:0 12px}
+  .dropdown{min-width:min(230px,calc(100vw - 72px))}
+  .taskbar{padding:0 12px;gap:8px}
+  .start{padding:0 14px;height:44px}
+  .tab{height:42px;padding:0 10px;font-size:12px}
+  .tray .made{display:none}
+}
+@media (prefers-reduced-motion:reduce){.folder svg{transition:none}}
 </style>
 </head>
 <body>
-<header id="hero">
-  <div class="hero-left">
-    <div class="greet">
-      <p>hello, my name is..</p>
-      <div class="name-row">
-        <h1>Nur Aqilah Shaheerah</h1>
-        <div class="open-sticker" role="note">
-          <img src="images/open-bubble.png" alt=""
-              onerror="this.parentNode.classList.add('nofile');this.remove()">
-          <span>Open to freelance, and intern roles</span>
-        </div>
-      </div>
-      <p>it is nice to meet you!</p>
-    </div>
 
-    <nav class="links" aria-label="Contact">
-      <a href="mailto:aqilahshaheerah28@gmail.com">
-        <img src="images/gmail.png" alt="Gmail Logo" class="social-icon">
-        <span>Gmail</span>
-      </a>
-      <a href="https://www.linkedin.com/in/nur-aqilah-shaheerah-md-azhar/" target="_blank" rel="noopener">
-        <img src="images/linkedin.png" alt="LinkedIn Logo" class="social-icon">
-        <span>LinkedIn</span>
-      </a>
-      <a href="https://github.com/hiyyu" target="_blank" rel="noopener">
-        <img src="images/github.png" alt="GitHub Logo" class="social-icon">
-        <span>GitHub</span>
-      </a>
-    </nav>
-  </div>
-
-  <div class="hero-right">
-    <div id="heroClover" role="button" tabindex="0" aria-label="Click the clover to open the menu">
-      <div id="hcSpin"></div>
-    </div>
-    <div class="hhint">click my leaf!</div>
-  </div>
-
-  <div class="hs" id="hs-projects"><div class="float" data-st="projects"></div></div>
-  <div class="hs" id="hs-about"><div class="float" data-st="about"></div></div>
-  <div class="hs" id="hs-team"><div class="float" data-st="team"></div></div>
-  <div class="hs" id="hs-skills"><div class="float" data-st="skills"></div></div>
+<!-- top bar -->
+<header class="topbar">
+  <a class="logo" href="index.html" aria-label="Aqilah's personal portfolio, home">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="#232b2b" stroke-width="2.4" stroke-linecap="square"/></svg>
+    <span class="brand">AQILAH's</span>
+  </a>
+  <span>Personal portfolio</span>
+  <span class="tagline">A little window into my world</span>
 </header>
+
+<!-- desktop -->
+<main class="desktop">
+
+  <ul class="folders" aria-label="Portfolio folders">
+    <li>
+      <a class="folder" href="clover.html#about" style="--c:var(--salmon)">
+        <svg viewBox="0 0 96 68" aria-hidden="true">
+          <path class="fill" d="M2 5h30l6 6h54v8H2z"/><path class="stroke" d="M2 5h30l6 6h54v52H2z"/>
+          <path class="fill" d="M2 20h92l-2 44H2z"/><path class="stroke" d="M2 20h92l-2 44H2z"/>
+          <path class="sheen" d="M10 27h76"/>
+        </svg>
+        <span>About me</span>
+      </a>
+    </li>
+    <li>
+      <a class="folder" href="clover.html#skills" style="--c:var(--yellow)">
+        <svg viewBox="0 0 96 68" aria-hidden="true">
+          <path class="fill" d="M2 5h30l6 6h54v8H2z"/><path class="stroke" d="M2 5h30l6 6h54v52H2z"/>
+          <path class="fill" d="M2 20h92l-2 44H2z"/><path class="stroke" d="M2 20h92l-2 44H2z"/>
+          <path class="sheen" d="M10 27h76"/>
+        </svg>
+        <span>Skills</span>
+      </a>
+    </li>
+    <li>
+      <a class="folder" href="clover.html#projects" style="--c:var(--purple)">
+        <svg viewBox="0 0 96 68" aria-hidden="true">
+          <path class="fill" d="M2 5h30l6 6h54v8H2z"/><path class="stroke" d="M2 5h30l6 6h54v52H2z"/>
+          <path class="fill" d="M2 20h92l-2 44H2z"/><path class="stroke" d="M2 20h92l-2 44H2z"/>
+          <path class="sheen" d="M10 27h76"/>
+        </svg>
+        <span>Previous project</span>
+      </a>
+    </li>
+    <li>
+      <a class="folder" href="clover.html#team" style="--c:var(--teal)">
+        <svg viewBox="0 0 96 68" aria-hidden="true">
+          <path class="fill" d="M2 5h30l6 6h54v8H2z"/><path class="stroke" d="M2 5h30l6 6h54v52H2z"/>
+          <path class="fill" d="M2 20h92l-2 44H2z"/><path class="stroke" d="M2 20h92l-2 44H2z"/>
+          <path class="sheen" d="M10 27h76"/>
+        </svg>
+        <span>Work experience</span>
+      </a>
+    </li>
+  </ul>
+
+  <section class="window" id="win" aria-labelledby="win-title">
+    <div class="titlebar">
+      <span id="win-title">portfolio / welcome</span>
+      <div class="winctl">
+        <button type="button" id="btn-min" aria-label="Minimise window"><svg viewBox="0 0 12 12"><path d="M2 6h8"/></svg></button>
+        <button type="button" id="btn-max" aria-label="Maximise window" aria-pressed="false"><svg viewBox="0 0 12 12"><rect x="1.5" y="1.5" width="9" height="9"/></svg></button>
+        <button type="button" id="btn-close" aria-label="Close window"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8"/></svg></button>
+      </div>
+    </div>
+
+    <nav class="menubar" aria-label="Window menu">
+      <div class="menu">
+        <button type="button" aria-haspopup="true" aria-expanded="false" aria-controls="m-file">File</button>
+        <ul class="dropdown" id="m-file" hidden>
+          <li><a href="index.html">Welcome</a></li>
+          <li><a href="clover.html">Open the clover menu</a></li>
+        </ul>
+      </div>
+      <div class="menu">
+        <button type="button" aria-haspopup="true" aria-expanded="false" aria-controls="m-explore">Explore</button>
+        <ul class="dropdown" id="m-explore" hidden>
+          <li><a href="clover.html#about">About me</a></li>
+          <li><a href="clover.html#skills">Skills</a></li>
+          <li><a href="clover.html#projects">Previous project</a></li>
+          <li><a href="clover.html#team">Work experience</a></li>
+        </ul>
+      </div>
+      <div class="menu">
+        <button type="button" aria-haspopup="true" aria-expanded="false" aria-controls="m-hello">Say hello</button>
+        <ul class="dropdown" id="m-hello" hidden>
+          <li class="note">Open to freelance and intern roles.</li>
+          <li><a href="mailto:aqilahshaheerah28@gmail.com">Gmail</a></li>
+          <li><a href="https://www.linkedin.com/in/nur-aqilah-shaheerah-md-azhar/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://github.com/hiyyu" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="content">
+      <div class="meta"><span>Hello, internet.</span><span>Personal space / 001</span></div>
+
+      <div class="hero">
+        <h1>hi, nice to meet you! <em>my name is Aqilah.</em></h1>
+        <p class="intro">A collection of who I am, what I know,<br>and the things I’ve made along the way.</p>
+      </div>
+
+      <p class="pick">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M18 10H3M9 3.5 2.5 10 9 16.5" stroke-linecap="square"/></svg>
+        <span>Pick a folder. Get to know me.</span>
+      </p>
+
+      <div class="foot">
+        <div class="swatches" aria-hidden="true">
+          <i style="background:var(--salmon)"></i><i style="background:var(--yellow)"></i><i style="background:var(--purple)"></i><i style="background:var(--teal)"></i>
+        </div>
+        <span>4 folders. One story.</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- taskbar -->
+<footer class="taskbar">
+  <a class="start" href="clover.html">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg>
+    Start
+  </a>
+  <button type="button" class="tab" id="tab" aria-pressed="true">portfolio / welcome</button>
+  <div class="tray">
+    <span class="made">Made of many things.</span>
+    <time id="clock">09:41 AM</time>
+  </div>
+</footer>
 
 <script>
 (() => {
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const hcSpin = document.getElementById('hcSpin');
-  const heroClover = document.getElementById('heroClover');
-  const cloverSvg = document.getElementById('cloverSvg');
-  function drawnClover() {
-    if (!cloverSvg) return;
-    const c = cloverSvg.cloneNode(true);
-    c.removeAttribute('id');
-    c.style.cssText = 'width:100%;height:100%;overflow:visible;display:block';
-    c.querySelectorAll('.leaf').forEach(l => {
-      l.removeAttribute('data-sec');
-      l.setAttribute('class', 'leaf-static');
-    });
-    hcSpin.appendChild(c);
-  }
-  const image = new Image();
-  image.alt = '';
-  image.src = 'images/clover.png';
-  image.onload = () => hcSpin.appendChild(image);
-  image.onerror = drawnClover;
-  let angle = 0, last = performance.now();
-  function spin(now) {
-    angle += Math.min(now - last, 50) * 0.012;
-    last = now;
-    if (!reduce) hcSpin.style.transform = 'rotate(' + angle + 'deg)';
-    requestAnimationFrame(spin);
-  }
-  requestAnimationFrame(spin);
-  function openMenu() { window.location.href = 'clover.html'; }
-  heroClover.addEventListener('click', openMenu);
-  heroClover.addEventListener('keydown', e => {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openMenu(); }
+  const win = document.getElementById('win');
+  const tab = document.getElementById('tab');
+  const btnMax = document.getElementById('btn-max');
+
+  /* window controls */
+  const setOpen = open => { win.hidden = !open; tab.setAttribute('aria-pressed', String(open)); };
+  document.getElementById('btn-min').addEventListener('click', () => { setOpen(false); tab.focus(); });
+  document.getElementById('btn-close').addEventListener('click', () => { setOpen(false); tab.focus(); });
+  tab.addEventListener('click', () => setOpen(win.hidden));
+  btnMax.addEventListener('click', () => {
+    const on = win.classList.toggle('max');
+    btnMax.setAttribute('aria-pressed', String(on));
   });
+
+  /* menu bar dropdowns */
+  const menus = [...document.querySelectorAll('.menu')];
+  const closeAll = except => menus.forEach(m => {
+    if (m === except) return;
+    m.querySelector('button').setAttribute('aria-expanded', 'false');
+    m.querySelector('.dropdown').hidden = true;
+  });
+  menus.forEach(m => {
+    const b = m.querySelector('button'), d = m.querySelector('.dropdown');
+    b.addEventListener('click', e => {
+      e.stopPropagation();
+      const open = d.hidden;
+      closeAll(m);
+      d.hidden = !open;
+      b.setAttribute('aria-expanded', String(open));
+    });
+  });
+  document.addEventListener('click', () => closeAll());
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    const openBtn = document.querySelector('.menu > button[aria-expanded="true"]');
+    closeAll();
+    if (openBtn) openBtn.focus();
+  });
+
+  /* taskbar clock */
+  const clock = document.getElementById('clock');
+  const tickClock = () => {
+    const t = new Date();
+    let h = t.getHours(); const ap = h >= 12 ? 'PM' : 'AM';
+    h = h % 12 || 12;
+    clock.textContent = String(h).padStart(2, '0') + ':' + String(t.getMinutes()).padStart(2, '0') + ' ' + ap;
+  };
+  tickClock(); setInterval(tickClock, 15000);
 })();
 </script>
 </body>
