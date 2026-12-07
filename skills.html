@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Skills — Nur Aqilah Shaheerah</title>
+<meta name="description" content="Languages, platforms, databases and tools Aqilah works with.">
+<link rel="icon" type="image/png" href="images/character.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=DM+Serif+Display:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="desktop.css">
+</head>
+<body data-folder="skills">
+
+<!-- one folder shape, coloured by each link's --c -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="folder" viewBox="0 0 96 68">
+    <path fill="currentColor" d="M2 5h30l6 6h54v8H2z"/>
+    <path fill="none" stroke="#232b2b" stroke-width="2" stroke-linejoin="round" d="M2 5h30l6 6h54v52H2z"/>
+    <path fill="currentColor" stroke="#232b2b" stroke-width="2" stroke-linejoin="round" d="M2 20h92l-2 44H2z"/>
+    <path fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.5" stroke-linecap="round" d="M10 27h76"/>
+  </symbol>
+</svg>
+
+<header class="topbar">
+  <a class="logo" href="index.html" aria-label="Aqilah's personal portfolio, home">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="#232b2b" stroke-width="2.4" stroke-linecap="square"/></svg>
+    <span class="brand">AQILAH's</span>
+  </a>
+  <span>Personal portfolio</span>
+  <span class="tagline">A little window into my world</span>
+</header>
+
+<main class="desktop">
+
+  <ul class="folders" aria-label="Portfolio folders">
+    <li><a class="folder" href="about.html" style="--c:var(--salmon)"><svg viewBox="0 0 96 68" aria-hidden="true"><use href="#folder"/></svg><span>About me</span></a></li>
+    <li><a class="folder" href="skills.html" aria-current="page" style="--c:var(--yellow)"><svg viewBox="0 0 96 68" aria-hidden="true"><use href="#folder"/></svg><span>Skills</span></a></li>
+    <li><a class="folder" href="projects.html" style="--c:var(--purple)"><svg viewBox="0 0 96 68" aria-hidden="true"><use href="#folder"/></svg><span>Previous project</span></a></li>
+    <li><a class="folder" href="work.html" style="--c:var(--teal)"><svg viewBox="0 0 96 68" aria-hidden="true"><use href="#folder"/></svg><span>Work experience</span></a></li>
+  </ul>
+
+  <section class="window" id="win" aria-labelledby="win-title">
+    <div class="titlebar">
+      <span id="win-title">portfolio / skills</span>
+      <div class="winctl">
+        <button type="button" id="btn-min" aria-label="Minimise window"><svg viewBox="0 0 12 12"><path d="M2 6h8"/></svg></button>
+        <button type="button" id="btn-max" aria-label="Maximise window" aria-pressed="false"><svg viewBox="0 0 12 12"><rect x="1.5" y="1.5" width="9" height="9"/></svg></button>
+        <button type="button" id="btn-close" aria-label="Close window"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8"/></svg></button>
+      </div>
+    </div>
+
+    <nav class="menubar" aria-label="Window menu">
+      <a href="index.html"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M11 6H1.5M5 2 1 6l4 4" stroke-linecap="square"/></svg>Home</a>
+      <div class="menu">
+        <button type="button" aria-haspopup="true" aria-expanded="false" aria-controls="m-page">Skills</button>
+        <ul class="dropdown" id="m-page" hidden>
+          <li><a href="#technical">Technical skills</a></li>
+          <li><a href="#spoken">Languages</a></li>
+        </ul>
+      </div>
+      <div class="menu">
+        <button type="button" aria-haspopup="true" aria-expanded="false" aria-controls="m-hello">Say hello</button>
+        <ul class="dropdown" id="m-hello" hidden>
+          <li><a href="mailto:aqilahshaheerah28@gmail.com">Gmail</a></li>
+          <li><a href="https://www.linkedin.com/in/nur-aqilah-shaheerah-md-azhar/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://github.com/hiyyu" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="content">
+      <div class="meta"><span>A look inside my toolbox</span><span>02 / Skills</span></div>
+      <h1>My skills!</h1>
+      <p class="intro">The languages, platforms and tools I’ve picked up through coursework, internships and projects.</p>
+
+      <section class="block" id="technical" aria-labelledby="h-technical">
+        <div class="block-head"><span class="num">01</span><h2 id="h-technical">Technical skills</h2></div>
+        <div class="skill-grid">
+          <article class="card">
+            <div class="body">
+              <h3>Programming languages</h3>
+              <ul class="chips"><li class="chip">Python</li><li class="chip">Java</li><li class="chip">C++</li><li class="chip">C</li><li class="chip">PHP</li><li class="chip">JavaScript</li><li class="chip">HTML</li></ul>
+            </div>
+          </article>
+          <article class="card">
+            <div class="body">
+              <h3>Web development &amp; platforms</h3>
+              <ul class="chips"><li class="chip">WordPress</li><li class="chip">Firebase</li></ul>
+            </div>
+          </article>
+          <article class="card">
+            <div class="body">
+              <h3>Databases</h3>
+              <ul class="chips"><li class="chip">MySQL</li><li class="chip">MongoDB</li><li class="chip">Oracle Database</li></ul>
+            </div>
+          </article>
+          <article class="card">
+            <div class="body">
+              <h3>AI &amp; data analytics</h3>
+              <ul class="chips"><li class="chip">Machine Learning</li><li class="chip">Image Classification</li><li class="chip">Image Processing</li><li class="chip">Sentiment Analysis</li><li class="chip">Tableau</li></ul>
+            </div>
+          </article>
+          <article class="card">
+            <div class="body">
+              <h3>Tools &amp; software</h3>
+              <ul class="chips"><li class="chip">Eclipse</li><li class="chip">Google AI Studio</li><li class="chip">Cisco Packet Tracer</li><li class="chip">Microsoft Office</li><li class="chip">Adobe Photoshop</li><li class="chip">Canva</li></ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="block" id="spoken" aria-labelledby="h-spoken">
+        <div class="block-head"><span class="num">02</span><h2 id="h-spoken">Languages</h2></div>
+        <div class="skill-grid">
+          <article class="card">
+            <div class="body">
+              <h3>Spoken languages</h3>
+              <ul class="chips"><li class="chip">Malay</li><li class="chip">English</li><li class="chip">Mandarin</li></ul>
+                  <p class="note">English: MUET Band 4.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <footer class="end">
+        <p class="sign">Always picking up something new.</p>
+        <span>End of folder / Skills</span>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<footer class="taskbar">
+  <a class="start" href="clover.html">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg>
+    Start
+  </a>
+  <button type="button" class="tab" id="tab" aria-pressed="true">portfolio / skills</button>
+  <div class="tray">
+    <span class="made">Made of many things.</span>
+    <time id="clock">09:41 AM</time>
+  </div>
+</footer>
+
+<script src="desktop.js"></script>
+</body>
+</html>

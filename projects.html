@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Previous projects — Nur Aqilah Shaheerah</title>
+<meta name="description" content="Machine learning, computer vision, web and Android projects, plus internship website projects, by Aqilah.">
+<link rel="icon" type="image/png" href="images/character.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=DM+Serif+Display:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="desktop.css">
+</head>
+<body data-folder="projects">
+
+<!-- one folder shape, coloured by each link's --c -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="folder" viewBox="0 0 96 68">
+    <path fill="currentColor" d="M2 5h30l6 6h54v8H2z"/>
+    <path fill="none" stroke="#232b2b" stroke-width="2" stroke-linejoin="round" d="M2 5h30l6 6h54v52H2z"/>
+    <path fill="currentColor" stroke="#232b2b" stroke-width="2" stroke-linejoin="round" d="M2 20h92l-2 44H2z"/>
+    <path fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.5" stroke-linecap="round" d="M10 27h76"/>
+  </symbol>
+</svg>
+
+<header class="topbar">
+  <a class="logo" href="index.html" aria-label="Aqilah's personal portfolio, home">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="#232b2b" stroke-width="2.4" stroke-linecap="square"/></svg>
+    <span class="brand">AQILAH's</span>
+  </a>
+  <span>Personal portfolio</span>
+  <span class="tagline">A little window into my world</span>
+</header>
+
+<main class="desktop">
+
+  <ul class="folders" aria-label="Portfolio folders">
+    <li><a class="folder" href="about.html" style="--c:var(--salmon)"><svg viewBox="0 0 96 68" aria-hidden="true"><use href="#folder"/></svg><span>About me</span></a></li>
+    <li><a class="folder" href="skills.html" style="--c:var(--yellow)"><svg viewBox="0 0 96 68" aria-hidden="true"><use href="#folder"/></svg><span>Skills</span></a></li>
+    <li><a class="folder" href="projects.html" aria-current="page" style="--c:var(--purple)"><svg viewBox="0 0 96 68" aria-hidden="true"><use href="#folder"/></svg><span>Previous project</span></a></li>
+    <li><a class="folder" href="work.html" style="--c:var(--teal)"><svg viewBox="0 0 96 68" aria-hidden="true"><use href="#folder"/></svg><span>Work experience</span></a></li>
+  </ul>
+
+  <section class="window" id="win" aria-labelledby="win-title">
+    <div class="titlebar">
+      <span id="win-title">portfolio / previous project</span>
+      <div class="winctl">
+        <button type="button" id="btn-min" aria-label="Minimise window"><svg viewBox="0 0 12 12"><path d="M2 6h8"/></svg></button>
+        <button type="button" id="btn-max" aria-label="Maximise window" aria-pressed="false"><svg viewBox="0 0 12 12"><rect x="1.5" y="1.5" width="9" height="9"/></svg></button>
+        <button type="button" id="btn-close" aria-label="Close window"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8"/></svg></button>
+      </div>
+    </div>
+
+    <nav class="menubar" aria-label="Window menu">
+      <a href="index.html"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M11 6H1.5M5 2 1 6l4 4" stroke-linecap="square"/></svg>Home</a>
+      <div class="menu">
+        <button type="button" aria-haspopup="true" aria-expanded="false" aria-controls="m-page">Previous project</button>
+        <ul class="dropdown" id="m-page" hidden>
+          <li><a href="#in-progress">In progress</a></li>
+          <li><a href="#completed">Completed projects</a></li>
+          <li><a href="#internship-projects">Internship projects</a></li>
+        </ul>
+      </div>
+      <div class="menu">
+        <button type="button" aria-haspopup="true" aria-expanded="false" aria-controls="m-hello">Say hello</button>
+        <ul class="dropdown" id="m-hello" hidden>
+          <li><a href="mailto:aqilahshaheerah28@gmail.com">Gmail</a></li>
+          <li><a href="https://www.linkedin.com/in/nur-aqilah-shaheerah-md-azhar/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://github.com/hiyyu" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="content">
+      <div class="meta"><span>Made along the way</span><span>03 / Previous project</span></div>
+      <h1>Things I’ve built.</h1>
+      <p class="intro">Machine learning, computer vision, web and mobile projects, plus the website work I did during my internships.</p>
+
+      <!-- ===== 01 IN PROGRESS ===== -->
+      <section class="block" id="in-progress" aria-labelledby="h-in-progress">
+        <div class="block-head">
+          <span class="num">01</span><h2 id="h-in-progress">In progress</h2>
+          <div class="pager">
+            <span class="count" aria-live="polite"></span>
+            <div class="btns">
+              <button type="button" class="prev" aria-label="Previous project"><svg viewBox="0 0 14 14"><path d="M9 2 4 7l5 5"/></svg></button>
+              <button type="button" class="next" aria-label="Next project"><svg viewBox="0 0 14 14"><path d="M5 2l5 5-5 5"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="carousel" role="group" aria-roledescription="carousel" aria-label="Projects in progress">
+          <ul class="track">
+            <li>
+              <article class="card edu">
+                <figure class="shot" data-name="sarika.jpeg"><img src="images/sarika.jpeg" alt="" loading="lazy" onerror="this.remove()"></figure>
+                <div class="body">
+                  <div class="row"><span class="when">Apr 2026 — Present</span></div>
+                  <h3>Water Quality Index and Contamination Risk Forecasting</h3>
+                  <p class="sub">Machine learning forecasting framework</p>
+                  <ul class="list"><li>Developing a machine learning framework to forecast future Water Quality Index (WQI) values and contamination risk from environmental monitoring data.</li><li>Working with Department of Environment Malaysia data from Sungai Klang and Sungai Skudai.</li><li>Investigating data preprocessing, signal decomposition, deep learning and ensemble classification for water quality forecasting.</li></ul>
+                  <div class="tags"><span class="chip">Machine Learning</span><span class="chip">Python</span></div>
+                  <!--  
+                  <p class="golink"><a class="go" href="#">Go to the project<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6"/></svg></a></p>-->
+                </div>
+              </article>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===== 02 COMPLETED PROJECTS ===== -->
+      <section class="block" id="completed" aria-labelledby="h-completed">
+        <div class="block-head">
+          <span class="num">02</span><h2 id="h-completed">Completed projects</h2>
+          <div class="pager">
+            <span class="count" aria-live="polite"></span>
+            <div class="btns">
+              <button type="button" class="prev" aria-label="Previous projects"><svg viewBox="0 0 14 14"><path d="M9 2 4 7l5 5"/></svg></button>
+              <button type="button" class="next" aria-label="Next projects"><svg viewBox="0 0 14 14"><path d="M5 2l5 5-5 5"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="carousel two" role="group" aria-roledescription="carousel" aria-label="Completed projects">
+          <ul class="track">
+            <li>
+              <article class="card">
+                <figure class="shot wide" data-name="laras.png"><img src="images/laras.png" alt="" loading="lazy" onerror="this.remove()"></figure>
+                <div class="body">
+                  <div class="row"><span class="chips"><span class="chip">Dashboard</span><span class="chip">Gamification</span></span><span class="when">Nov 2026</span></div>
+                  <h3>LARAS</h3>
+                  <p class="sub">School Staffing Insights and Planning</p>
+                  <ul class="list"><li>Laman Analisis Rekod Agregat Sekolah — helps users explore pupil, teacher and school numbers across Malaysia, understand staffing changes, and test future planning scenarios.</li><li>Track pupil, teacher and school counts over time.</li><li>Compare ratios and see how pupil and teacher changes contribute.</li><li>Explore forecasts and scenarios for distributing additional teachers.</li></ul>
+                  <!-- placeholder: replace # with the link to this project -->
+                  <p class="golink"><a class="go" href="https://laras.onrender.com/">Go to the project<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6"/></svg></a></p>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="card">
+                <figure class="shot wide" data-name="signplay.png"><img src="images/signplay.png" alt="" loading="lazy" onerror="this.remove()"></figure>
+                <div class="body">
+                  <div class="row"><span class="chips"><span class="chip">Computer Vision</span><span class="chip">Gamification</span></span><span class="when">Nov 2026</span></div>
+                  <h3>SignPlay</h3>
+                  <p class="sub">Sign language learning meets a mystery game</p>
+                  <ul class="list"><li>Built an interactive edutainment app that combines sign language learning with a mystery-solving game.</li><li>Uses the webcam so players practise signing, uncover clues, talk to characters and solve cases.</li><li>Gamified design that makes sign language education more engaging and accessible.</li></ul>
+                  <!-- placeholder: replace # with the link to this project -->
+                  <p class="golink"><a class="go" href="https://signplay.onrender.com/">Go to the project<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6"/></svg></a></p>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="card">
+                <figure class="shot wide" data-name="mrumah.png"><img src="images/mrumah.png" alt="" loading="lazy" onerror="this.remove()"></figure>
+                <div class="body">
+                  <div class="row"><span class="chips"><span class="chip">Web Development</span></span><span class="when">May 2026</span></div>
+                  <h3>MRumah: Malaysian Rental Platform</h3>
+                  <p class="sub">Web-based rental platform (team leader)</p>
+                  <ul class="list"><li>Led a development team designing a web-based rental platform for the Malaysian property market.</li><li>Developed a swipe-based property matching concept to improve the rental search experience.</li></ul>
+                  <!-- placeholder: replace # with the link to this project -->
+                  <p class="golink"><a class="go" href="https://mrumah.vercel.app/">Go to the project<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6"/></svg></a></p>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="card">
+                <figure class="shot wide" data-name="fooddash.png"><img src="images/fooddash.png" alt="" loading="lazy" onerror="this.remove()"></figure>
+                <div class="body">
+                  <div class="row"><span class="chips"><span class="chip">Android Development</span></span><span class="when">Jun 2026</span></div>
+                  <h3>FoodDash UiTM</h3>
+                  <p class="sub">On-campus food ordering and delivery app</p>
+                  <ul class="list"><li>Developed an Android food ordering and delivery app to support the on-campus gig economy.</li><li>Built multi-user workflows for customers, food suppliers and delivery riders.</li></ul>
+                  <!-- placeholder: replace # with the link to this project -->
+                </div>
+              </article>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===== 03 INTERNSHIP PROJECTS ===== -->
+      <section class="block" id="internship-projects" aria-labelledby="h-internship-projects">
+        <div class="block-head">
+          <span class="num">03</span><h2 id="h-internship-projects">Internship projects</h2>
+          <div class="pager">
+            <span class="count" aria-live="polite"></span>
+            <div class="btns">
+              <button type="button" class="prev" aria-label="Previous internship projects"><svg viewBox="0 0 14 14"><path d="M9 2 4 7l5 5"/></svg></button>
+              <button type="button" class="next" aria-label="Next internship projects"><svg viewBox="0 0 14 14"><path d="M5 2l5 5-5 5"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="carousel two" role="group" aria-roledescription="carousel" aria-label="Internship projects">
+          <ul class="track">
+            <li>
+              <article class="card">
+                <figure class="shot wide" data-name="sutd.png"><img src="images/sutd.png" alt="" loading="lazy" onerror="this.remove()"></figure>
+                <div class="body">
+                  <div class="row"><span class="chips"><span class="chip">Internship</span><span class="chip">Content Engineering</span></span><span class="when">2024 — 2025</span></div>
+                  <h3>SUTD Website Revamp</h3>
+                  <p class="sub">Section Pte Ltd, Content Engineer Intern</p>
+                  <ul class="list"><li>Supported the website revamp for the Singapore University of Technology and Design (SUTD).</li><li>Handled content rectification and ongoing maintenance so pages stayed aligned with the new structure and design.</li></ul>
+                  <p class="golink"><a class="go" href="https://www.sutd.edu.sg/" target="_blank" rel="noopener">Go to the project<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6"/></svg></a></p>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="card">
+                <figure class="shot wide" data-name="imu.png"><img src="images/imu.png" alt="" loading="lazy" onerror="this.remove()"></figure>
+                <div class="body">
+                  <div class="row"><span class="chips"><span class="chip">Internship</span><span class="chip">Web Development</span></span><span class="when">2024 — 2025</span></div>
+                  <h3>IMU Website Revamp</h3>
+                  <p class="sub">Gravitas Digital, Web Developer Intern</p>
+                  <ul class="list"><li>Contributed to front-end development, with a main focus on back-end work for the IMU website revamp and enhancement projects.</li><li>Built and maintained content-driven features in WordPress and helped check layouts, links and content.</li></ul>
+                  <p class="golink"><a class="go" href="https://imu.edu.my" target="_blank" rel="noopener">Go to the project<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6"/></svg></a></p>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="card">
+                <figure class="shot wide" data-name="ocbc.png"><img src="images/ocbc.png" alt="" loading="lazy" onerror="this.remove()"></figure>
+                <div class="body">
+                  <div class="row"><span class="chips"><span class="chip">Internship</span><span class="chip">Content Migration</span></span><span class="when">2025</span></div>
+                  <h3>OCBC Hong Kong Website</h3>
+                  <p class="sub">Section Pte Ltd, Content Engineer Intern</p>
+                  <ul class="list"><li>Handled content migration for the OCBC Hong Kong website.</li><li>Kept content accurate, consistently formatted and correctly placed across all pages.</li></ul>
+                  <p class="golink"><a class="go" href="https://www.ocbc.com.hk/" target="_blank" rel="noopener">Go to the project<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6"/></svg></a></p>
+                </div>
+              </article>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <footer class="end">
+        <p class="sign">Always building something.</p>
+        <span>End of folder / Previous project</span>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<footer class="taskbar">
+  <a class="start" href="clover.html">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg>
+    Start
+  </a>
+  <button type="button" class="tab" id="tab" aria-pressed="true">portfolio / previous project</button>
+  <div class="tray">
+    <span class="made">Made of many things.</span>
+    <time id="clock">09:41 AM</time>
+  </div>
+</footer>
+
+<script src="desktop.js"></script>
+</body>
+</html>
